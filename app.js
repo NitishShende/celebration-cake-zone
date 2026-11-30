@@ -67,27 +67,30 @@ const PRODUCTS = [
 
   // =============== 10 PASTRIES ===============
 
-  {id:"chocolate-pastry",name:"Chocolate Pastry",category:"pastries",description:"Soft chocolate pastry with cream",price:80,image:photo("chocolate pastry",121)},
-  {id:"pineapple-pastry",name:"Pineapple Pastry",category:"pastries",description:"Pineapple cream pastry",price:70,image:photo("pineapple pastry",122)},
-  {id:"red-velvet-pastry",name:"Red Velvet Pastry",category:"pastries",description:"Red velvet sponge and cream cheese",price:100,image:photo("red velvet pastry",123)},
-  {id:"black-forest-pastry",name:"Black Forest Pastry",category:"pastries",description:"Chocolate, cream and cherry pastry",price:80,image:photo("black forest pastry",124)},
-  {id:"white-forest-pastry",name:"White Forest Pastry",category:"pastries",description:"White chocolate and cream pastry",price:85,image:photo("white forest pastry",125)},
-  {id:"butterscotch-pastry",name:"Butterscotch Pastry",category:"pastries",description:"Butterscotch cream and crunchy praline",price:80,image:photo("butterscotch pastry",126)},
-  {id:"mango-pastry",name:"Mango Pastry",category:"pastries",description:"Mango cream layered pastry",price:90,image:photo("mango pastry",127)},
-  {id:"strawberry-pastry",name:"Strawberry Pastry",category:"pastries",description:"Strawberry cream pastry",price:90,image:photo("strawberry pastry",128)},
-  {id:"coffee-pastry",name:"Coffee Pastry",category:"pastries",description:"Coffee cream pastry",price:90,image:photo("coffee pastry",129)},
-  {id:"fruit-pastry",name:"Fresh Fruit Pastry",category:"pastries",description:"Fresh fruit topped pastry",price:100,image:photo("fresh fruit pastry",130)},
+ 
+{id:"chocolate-pastry",name:"Chocolate Pastry",category:"pastries",description:"Soft chocolate pastry with cream",price:80,image:"images/pastries/chocolate-pastry.jpg"},
+{id:"pineapple-pastry",name:"Pineapple Pastry",category:"pastries",description:"Pineapple cream pastry",price:70,image:"images/pastries/pineapple-pastry.jpg"},
+{id:"red-velvet-pastry",name:"Red Velvet Pastry",category:"pastries",description:"Red velvet sponge and cream cheese",price:100,image:"images/pastries/red-velvet-pastry.jpg"},
+{id:"black-forest-pastry",name:"Black Forest Pastry",category:"pastries",description:"Chocolate, cream and cherry pastry",price:80,image:"images/pastries/black-forest-pastry.jpg"},
+{id:"white-forest-pastry",name:"White Forest Pastry",category:"pastries",description:"White chocolate and cream pastry",price:85,image:"images/pastries/white-forest-pastry.jpg"},
+{id:"butterscotch-pastry",name:"Butterscotch Pastry",category:"pastries",description:"Butterscotch cream and crunchy praline",price:80,image:"images/pastries/butterscotch-pastry.jpg"},
+{id:"mango-pastry",name:"Mango Pastry",category:"pastries",description:"Mango cream layered pastry",price:90,image:"images/pastries/mango-pastry.jpg"},
+{id:"strawberry-pastry",name:"Strawberry Pastry",category:"pastries",description:"Strawberry cream pastry",price:90,image:"images/pastries/strawberry-pastry.jpg"},
+{id:"coffee-pastry",name:"Coffee Pastry",category:"pastries",description:"Coffee cream pastry",price:90,image:"images/pastries/coffee-pastry.jpg"},
+{id:"fruit-pastry",name:"Fresh Fruit Pastry",category:"pastries",description:"Fresh fruit topped pastry",price:100,image:"images/pastries/fruit-pastry.jpg"},
 
-  // =============== 8 CUPCAKES ===============
 
-  {id:"chocolate-cupcake",name:"Chocolate Cupcake",category:"cupcakes",description:"Chocolate sponge with chocolate frosting",price:65,image:photo("chocolate cupcake",131)},
-  {id:"vanilla-cupcake",name:"Vanilla Cupcake",category:"cupcakes",description:"Vanilla sponge with creamy topping",price:55,image:photo("vanilla cupcake",132)},
-  {id:"red-velvet-cupcake",name:"Red Velvet Cupcake",category:"cupcakes",description:"Red velvet with cream cheese frosting",price:75,image:photo("red velvet cupcake",133)},
-  {id:"strawberry-cupcake",name:"Strawberry Cupcake",category:"cupcakes",description:"Strawberry frosting and soft sponge",price:70,image:photo("strawberry cupcake",134)},
-  {id:"oreo-cupcake",name:"Oreo Cupcake",category:"cupcakes",description:"Oreo cream topped cupcake",price:75,image:photo("oreo cupcake",135)},
-  {id:"butterscotch-cupcake",name:"Butterscotch Cupcake",category:"cupcakes",description:"Butterscotch frosting and praline",price:70,image:photo("butterscotch cupcake",136)},
-  {id:"coffee-cupcake",name:"Coffee Cupcake",category:"cupcakes",description:"Coffee flavoured cupcake",price:70,image:photo("coffee cupcake",137)},
-  {id:"fruit-cupcake",name:"Fruit Cupcake",category:"cupcakes",description:"Fresh fruit and cream topping",price:75,image:photo("fruit cupcake",138)},
+ 
+// =============== 8 CUPCAKES ===============
+
+{id:"chocolate-cupcake",name:"Chocolate Cupcake",category:"cupcakes",description:"Chocolate sponge with chocolate frosting",price:65,image:"images/cupcakes/chocolate-cupcake.jpg"},
+{id:"vanilla-cupcake",name:"Vanilla Cupcake",category:"cupcakes",description:"Vanilla sponge with creamy topping",price:55,image:"images/cupcakes/vanilla-cupcake.jpg"},
+{id:"red-velvet-cupcake",name:"Red Velvet Cupcake",category:"cupcakes",description:"Red velvet with cream cheese frosting",price:75,image:"images/cupcakes/red-velvet-cupcake.jpg"},
+{id:"strawberry-cupcake",name:"Strawberry Cupcake",category:"cupcakes",description:"Strawberry frosting and soft sponge",price:70,image:"images/cupcakes/strawberry-cupcake.jpg"},
+{id:"oreo-cupcake",name:"Oreo Cupcake",category:"cupcakes",description:"Oreo cream topped cupcake",price:75,image:"images/cupcakes/oreo-cupcake.jpg"},
+{id:"butterscotch-cupcake",name:"Butterscotch Cupcake",category:"cupcakes",description:"Butterscotch frosting and praline",price:70,image:"images/cupcakes/butterscotch-cupcake.jpg"},
+{id:"coffee-cupcake",name:"Coffee Cupcake",category:"cupcakes",description:"Coffee flavoured cupcake",price:70,image:"images/cupcakes/coffee-cupcake.jpg"},
+{id:"fruit-cupcake",name:"Fruit Cupcake",category:"cupcakes",description:"Fresh fruit and cream topping",price:75,image:"images/cupcakes/fruit-cupcake.jpg"},
 
  // =============== 15 SWEETS ===============
 
@@ -123,13 +126,17 @@ const PRODUCTS = [
 
   // =============== 7 DESSERTS ===============
 
-  {id:"chocolate-mousse",name:"Chocolate Mousse",category:"desserts",description:"Smooth and creamy chocolate mousse",price:120,image:photo("chocolate mousse dessert",154)},
-  {id:"brownie",name:"Chocolate Brownie",category:"desserts",description:"Rich chocolate brownie",price:100,image:photo("chocolate brownie",155)},
-  {id:"brownie-icecream",name:"Brownie with Ice Cream",category:"desserts",description:"Warm brownie served with ice cream",price:160,image:photo("brownie ice cream",156)},
-  {id:"dessert-cup",name:"Chocolate Dessert Cup",category:"desserts",description:"Layered chocolate dessert in a cup",price:100,image:photo("chocolate dessert cup",157)},
-  {id:"tiramisu",name:"Tiramisu",category:"desserts",description:"Coffee-flavoured layered dessert",price:180,image:photo("tiramisu dessert",158)},
-  {id:"cheesecake",name:"Cheesecake",category:"desserts",description:"Creamy cheesecake with biscuit base",price:180,image:photo("cheesecake dessert",159)},
-  {id:"fruit-custard",name:"Fruit Custard",category:"desserts",description:"Creamy custard with fresh fruits",price:100,image:photo("fruit custard dessert",160)}
+  
+// =============== 7 DESSERTS ===============
+
+{id:"chocolate-mousse",name:"Chocolate Mousse",category:"desserts",description:"Smooth and creamy chocolate mousse",price:120,image:"images/desserts/chocolate-mousse.jpg"},
+{id:"brownie",name:"Chocolate Brownie",category:"desserts",description:"Rich chocolate brownie",price:100,image:"images/desserts/chocolate-brownie.jpg"},
+{id:"brownie-icecream",name:"Brownie with Ice Cream",category:"desserts",description:"Warm brownie served with ice cream",price:160,image:"images/desserts/brownie-icecream.jpg"},
+{id:"dessert-cup",name:"Chocolate Dessert Cup",category:"desserts",description:"Layered chocolate dessert in a cup",price:100,image:"images/desserts/chocolate-dessert-cup.jpg"},
+{id:"tiramisu",name:"Tiramisu",category:"desserts",description:"Coffee-flavoured layered dessert",price:180,image:"images/desserts/tiramisu.jpg"},
+{id:"cheesecake",name:"Cheesecake",category:"desserts",description:"Creamy cheesecake with biscuit base",price:180,image:"images/desserts/cheesecake.jpg"},
+{id:"fruit-custard",name:"Fruit Custard",category:"desserts",description:"Creamy custard with fresh fruits",price:100,image:"images/desserts/fruit-custard.jpg"}
+
 
 ];
 
