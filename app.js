@@ -63,23 +63,37 @@ const PRODUCTS = [
   {id:"coffee-cupcake",name:"Coffee Cupcake",category:"cupcakes",description:"Coffee flavoured cupcake",price:70,image:photo("coffee cupcake",137)},
   {id:"fruit-cupcake",name:"Fruit Cupcake",category:"cupcakes",description:"Fresh fruit and cream topping",price:75,image:photo("fruit cupcake",138)},
 
-  // =============== 15 SWEETS ===============
+ // =============== 15 SWEETS ===============
 
-  {id:"motichoor-ladoo",name:"Motichoor Ladoo",category:"sweets",description:"Traditional motichoor ladoo",price:300,unit:"kg",image:photo("motichoor ladoo",139)},
-  {id:"besan-ladoo",name:"Besan Ladoo",category:"sweets",description:"Traditional gram flour ladoo",price:350,unit:"kg",image:photo("besan ladoo",140)},
-  {id:"kaju-katli",name:"Kaju Katli",category:"sweets",description:"Classic cashew sweet with silver leaf",price:800,unit:"kg",image:photo("kaju katli",141)},
-  {id:"gulab-jamun",name:"Gulab Jamun",category:"sweets",description:"Soft syrup-soaked gulab jamun",price:300,unit:"kg",image:photo("gulab jamun",142)},
-  {id:"milk-peda",name:"Milk Peda",category:"sweets",description:"Traditional creamy milk peda",price:400,unit:"kg",image:photo("milk peda",143)},
-  {id:"plain-barfi",name:"Milk Barfi",category:"sweets",description:"Classic milk-based barfi",price:400,unit:"kg",image:photo("milk barfi",144)},
-  {id:"rasgulla",name:"Rasgulla",category:"sweets",description:"Soft and spongy rasgulla",price:250,unit:"kg",image:photo("rasgulla sweets",145)},
-  {id:"rasmalai",name:"Rasmalai",category:"sweets",description:"Soft chenna in creamy milk",price:450,unit:"kg",image:photo("rasmalai",146)},
-  {id:"soan-papdi",name:"Soan Papdi",category:"sweets",description:"Flaky traditional Indian sweet",price:350,unit:"kg",image:photo("soan papdi",147)},
-  {id:"kalakand",name:"Kalakand",category:"sweets",description:"Rich milk cake sweet",price:450,unit:"kg",image:photo("kalakand sweet",148)},
-  {id:"coconut-barfi",name:"Coconut Barfi",category:"sweets",description:"Traditional coconut sweet",price:350,unit:"kg",image:photo("coconut barfi",149)},
-  {id:"kaju-roll",name:"Kaju Roll",category:"sweets",description:"Cashew roll with rich filling",price:850,unit:"kg",image:photo("kaju roll sweet",150)},
-  {id:"chocolate-barfi",name:"Chocolate Barfi",category:"sweets",description:"Chocolate flavoured Indian barfi",price:450,unit:"kg",image:photo("chocolate barfi",151)},
-  {id:"dry-fruit-ladoo",name:"Dry Fruit Ladoo",category:"sweets",description:"Rich ladoo with assorted dry fruits",price:650,unit:"kg",image:photo("dry fruit ladoo",152)},
-  {id:"moong-dal-halwa",name:"Moong Dal Halwa",category:"sweets",description:"Traditional rich moong dal halwa",price:500,unit:"kg",image:photo("moong dal halwa",153)},
+{id:"motichoor-ladoo",name:"Motichoor Ladoo",category:"sweets",description:"Traditional motichoor ladoo",price:300,unit:"kg",image:"images/sweets/motichoor-ladoo.jpg"},
+
+{id:"besan-ladoo",name:"Besan Ladoo",category:"sweets",description:"Traditional gram flour ladoo",price:350,unit:"kg",image:"images/sweets/besan-ladoo.jpg"},
+
+{id:"kaju-katli",name:"Kaju Katli",category:"sweets",description:"Classic cashew sweet with silver leaf",price:800,unit:"kg",image:"images/sweets/kaju-katli.jpg"},
+
+{id:"gulab-jamun",name:"Gulab Jamun",category:"sweets",description:"Soft syrup-soaked gulab jamun",price:300,unit:"kg",image:"images/sweets/gulab-jamun.jpg"},
+
+{id:"milk-peda",name:"Milk Peda",category:"sweets",description:"Traditional creamy milk peda",price:400,unit:"kg",image:"images/sweets/milk-peda.jpg"},
+
+{id:"plain-barfi",name:"Milk Barfi",category:"sweets",description:"Classic milk-based barfi",price:400,unit:"kg",image:"images/sweets/plain-barfi.jpg"},
+
+{id:"rasgulla",name:"Rasgulla",category:"sweets",description:"Soft and spongy rasgulla",price:250,unit:"kg",image:"images/sweets/rasgulla.jpg"},
+
+{id:"rasmalai",name:"Rasmalai",category:"sweets",description:"Soft chenna in creamy milk",price:450,unit:"kg",image:"images/sweets/rasmalai.jpg"},
+
+{id:"soan-papdi",name:"Soan Papdi",category:"sweets",description:"Flaky traditional Indian sweet",price:350,unit:"kg",image:"images/sweets/soan-papdi.jpg"},
+
+{id:"kalakand",name:"Kalakand",category:"sweets",description:"Rich milk cake sweet",price:450,unit:"kg",image:"images/sweets/kalakand.jpg"},
+
+{id:"coconut-barfi",name:"Coconut Barfi",category:"sweets",description:"Traditional coconut sweet",price:350,unit:"kg",image:"images/sweets/coconut-barfi.jpg"},
+
+{id:"kaju-roll",name:"Kaju Roll",category:"sweets",description:"Cashew roll with rich filling",price:850,unit:"kg",image:"images/sweets/kaju-roll.jpg"},
+
+{id:"chocolate-barfi",name:"Chocolate Barfi",category:"sweets",description:"Chocolate flavoured Indian barfi",price:450,unit:"kg",image:"images/sweets/chocolate-barfi.jpg"},
+
+{id:"dry-fruit-ladoo",name:"Dry Fruit Ladoo",category:"sweets",description:"Rich ladoo with assorted dry fruits",price:650,unit:"kg",image:"images/sweets/dry-fruit-ladoo.jpg"},
+
+{id:"moong-dal-halwa",name:"Moong Dal Halwa",category:"sweets",description:"Traditional rich moong dal halwa",price:500,unit:"kg",image:"images/sweets/moong-dal-halwa.jpg"},
 
   // =============== 7 DESSERTS ===============
 
