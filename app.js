@@ -11,7 +11,11 @@
 ========================================== */
 
 function photo(search, lock) {
-  return `https://loremflickr.com/700/600/${encodeURIComponent(search)}?lock=${lock}`;
+  const cakeImages = {
+    "black forest cake": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=75",
+  };
+
+  return cakeImages[search] || `https://loremflickr.com/700/600/${encodeURIComponent(search)}?lock=${lock}`;
 }
 
 const PRODUCTS = [
