@@ -1,38 +1,858 @@
-const PRODUCTS = [
- {id:"black-forest",name:"Black Forest",category:"Classic",description:"Chocolate sponge, cream & cherries",price:499,image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80",label:"Bestseller"},
- {id:"chocolate-truffle",name:"Chocolate Truffle",category:"Chocolate",description:"Rich chocolate layers & ganache",price:599,image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80",label:"Chocolate love"},
- {id:"pineapple",name:"Pineapple Cake",category:"Classic",description:"Light cream with pineapple",price:449,image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=80",label:"Fresh favourite"},
- {id:"red-velvet",name:"Red Velvet",category:"Premium",description:"Velvety layers with smooth frosting",price:699,image:"https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700&q=80",label:"Premium"},
- {id:"white-forest",name:"White Forest",category:"Classic",description:"White chocolate, cream & cherries",price:549,image:"https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=700&q=80",label:"Classic"},
- {id:"butterscotch",name:"Butterscotch",category:"Classic",description:"Caramel crunch with creamy layers",price:499,image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=80",label:"Customer pick"},
- {id:"photo-cake",name:"Photo Cake",category:"Premium",description:"Personalised cake for your memories",price:799,image:"https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=700&q=80",label:"Personalised"},
- {id:"custom-theme",name:"Custom Theme Cake",category:"Premium",description:"Made to match your celebration theme",price:999,image:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=700&q=80",label:"Made for you"}
-];
-const STATUSES=["Order Placed","Order Confirmed","Preparing","Ready for Pickup","Out for Delivery","Delivered","Cancelled"];
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let cart=get("ccz_cart",[]), activeFilter="All";
-const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
-const el=id=>document.getElementById(id);
-function toast(msg){const t=el("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
-function renderProducts(){const list=PRODUCTS.filter(p=>activeFilter==="All"||p.category===activeFilter);el("product-grid").innerHTML=list.map(p=>`<article class="product-card"><div class="product-image" style="background-image:url('${p.image}')"><span class="product-label">${p.label}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">From ${money(p.price)}</span><button class="add-button" onclick="openProduct('${p.id}')">Choose options +</button></div></div></article>`).join("")}
-function updateCart(){set("ccz_cart",cart);el("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0);el("cart-total").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));el("cart-items").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><b>${esc(x.name)}</b><small>${esc(x.weight)} · ${esc(x.flavor)}${x.message?" · Message: "+esc(x.message):""}</small><div class="qty-controls"><button onclick="changeQty(${i},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${i},1)">+</button><button class="small-button" onclick="removeItem(${i})">Remove</button></div></div><b>${money(x.price*x.qty)}</b></div>`).join(""):'<div class="empty">Your cake box is waiting for something sweet.</div>';el("checkout-open").disabled=!cart.length}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openCart(){el("cart-overlay").classList.add("show");el("cart-drawer").classList.add("show")}
-function closeCart(){el("cart-overlay").classList.remove("show");el("cart-drawer").classList.remove("show")}
-function openModal(html){el("modal-content").innerHTML=html;el("modal-backdrop").classList.add("show")}
-function closeModal(){el("modal-backdrop").classList.remove("show")}
-function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);openModal(`<span class="eyebrow">MAKE IT YOURS</span><h2>${p.name}</h2><p class="modal-intro">${p.description}. Select your preferences to add this cake to your box.</p><form id="product-form"><div class="form-grid"><div class="field"><label>Weight</label><select name="weight"><option value="0.5">½ kg</option><option value="1" selected>1 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select></div><div class="field"><label>Flavour</label><select name="flavor"><option>As shown</option><option>Chocolate</option><option>Vanilla</option><option>Butterscotch</option><option>Strawberry</option><option>Red Velvet</option></select></div><div class="field"><label>Cake type</label><select name="type"><option>Egg</option><option>Eggless (+₹50/kg)</option></select></div><div class="field"><label>Message on cake</label><input name="message" maxlength="45" placeholder="Happy Birthday..."></div></div><p class="muted">Displayed price is an indicative starting price. Final custom requirements may need confirmation.</p><div class="form-actions"><button class="button button-primary full">Add to cake box · ${money(p.price)}</button></div></form>`);el("product-form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),w=Number(f.get("weight")),fl=f.get("flavor"),type=f.get("type"),extra=type.startsWith("Eggless")?50*w:0;cart.push({id:p.id,name:p.name,weight:w+" kg",flavor:fl,type,message:f.get("message"),price:Math.round(p.price*w+extra),qty:1});updateCart();closeModal();toast("Added to your cake box!")}}
-function openCustom(){openModal(`<span class="eyebrow">YOUR IDEA, OUR CRAFT</span><h2>Design your custom cake</h2><p class="modal-intro">Share your vision. Our team will review the details and confirm a quote before accepting the order.</p><form id="custom-form"><div class="form-grid"><div class="field"><label>Your cake flavour</label><select name="flavor"><option>Chocolate</option><option>Black Forest</option><option>White Forest</option><option>Pineapple</option><option>Butterscotch</option><option>Red Velvet</option><option>Other / discuss</option></select></div><div class="field"><label>Approx. weight</label><select name="weight"><option>½ kg</option><option selected>1 kg</option><option>2 kg</option><option>3 kg</option><option>4 kg+</option></select></div><div class="field"><label>Occasion</label><select name="occasion"><option>Birthday</option><option>Anniversary</option><option>Wedding</option><option>Baby shower</option><option>Other</option></select></div><div class="field"><label>Budget (optional)</label><input name="budget" type="number" min="0" placeholder="₹"></div><div class="field full-width"><label>Describe your design</label><textarea name="design" required placeholder="Theme, colours, decoration, reference details..."></textarea></div><div class="field full-width"><label>Message on cake</label><input name="message" maxlength="60" placeholder="Your special message"></div></div><button class="button button-primary full">Add custom request to cart</button></form>`);el("custom-form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);cart.push({id:"custom-"+Date.now(),name:"Custom Theme Cake",weight:f.get("weight"),flavor:f.get("flavor"),type:"Custom request",message:f.get("message"),design:f.get("design"),budget:f.get("budget"),price:Number(f.get("budget"))||0,qty:1,quote:true,occasion:f.get("occasion")});updateCart();closeModal();openCart();toast("Custom request added. Quote to be confirmed.")}}
-function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
-function removeItem(i){cart.splice(i,1);updateCart()}
-function checkout(){closeCart();const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);openModal(`<span class="eyebrow">ALMOST THERE</span><h2>Checkout</h2><p class="modal-intro">Share your details. Our team will confirm availability, custom cake quotes and delivery charges.</p><form id="checkout-form"><div class="form-grid"><div class="field"><label>Full name *</label><input name="name" required></div><div class="field"><label>Mobile number *</label><input name="phone" required pattern="[0-9+ -]{10,15}" placeholder="10-digit mobile"></div><div class="field"><label>Email (optional)</label><input name="email" type="email"></div><div class="field"><label>Order type</label><select name="fulfilment"><option>Home delivery</option><option>Store pickup</option></select></div><div class="field"><label>Required date *</label><input name="date" type="date" required min="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Preferred time *</label><select name="time"><option>10 AM – 12 PM</option><option>12 PM – 2 PM</option><option>2 PM – 4 PM</option><option>4 PM – 6 PM</option><option>6 PM – 8 PM</option></select></div><div class="field full-width"><label>Delivery address (Raipur)</label><textarea name="address" placeholder="House / shop, area, landmark, PIN code"></textarea></div><div class="field full-width"><label>Notes for the shop</label><textarea name="notes" placeholder="Any other instructions..."></textarea></div></div><div class="total-line"><span>Items subtotal</span><b>${money(subtotal)}</b></div><p class="muted">Delivery fee and final custom cake price will be confirmed by the shop. This demo does not collect online payment.</p><button class="button button-primary full">Place order request</button></form>`);el("checkout-form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),orders=get("ccz_orders",[]),order={id:"CCZ-"+Math.floor(100000+Math.random()*900000),created:new Date().toISOString(),customer:Object.fromEntries(f.entries()),items:cart,subtotal,deliveryCharge:0,total:subtotal,status:"Order Placed",paymentStatus:"Payment not collected",history:[{status:"Order Placed",at:new Date().toISOString()}]};orders.unshift(order);set("ccz_orders",orders);cart=[];updateCart();closeModal();openModal(`<div style="text-align:center;padding:20px 0"><div style="font-size:45px">🎂</div><span class="eyebrow">REQUEST RECEIVED</span><h2 style="margin:12px 0">Thank you, ${esc(order.customer.name)}!</h2><p class="modal-intro">Your order request has been saved. The shop will confirm availability, final pricing and delivery details.</p><div class="panel"><small>YOUR ORDER NUMBER</small><h2>${order.id}</h2></div><button class="button button-primary full" onclick="closeModal();document.getElementById('track-id').value='${order.id}';trackOrder('${order.id}')">Track this order</button></div>`)}}
-function trackOrder(id){const o=get("ccz_orders",[]).find(x=>x.id.toLowerCase()===id.toLowerCase());el("track-result").innerHTML=o?`<b>${esc(o.id)}</b> · ${esc(o.status)}<div class="timeline">${o.history.map(h=>`<div>${esc(h.status)}<small>${new Date(h.at).toLocaleString("en-IN")}</small></div>`).join("")}</div>`:"Order not found. Please check your order number."}
-el("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
-el("cart-open").onclick=openCart;el("cart-close").onclick=closeCart;el("cart-overlay").onclick=closeCart;el("checkout-open").onclick=checkout;el("modal-close").onclick=closeModal;el("modal-backdrop").onclick=e=>{if(e.target===el("modal-backdrop"))closeModal()};el("custom-start").onclick=openCustom;el("track-form").onsubmit=e=>{e.preventDefault();trackOrder(el("track-id").value.trim())};el("menu-toggle").onclick=()=>document.querySelector(".main-nav").classList.toggle("open");el("year").textContent=new Date().getFullYear();renderProducts();updateCart();
 
-if(location.hash==="#admin"||location.hash==="#kitchen")renderManagement(location.hash==="#kitchen"?"kitchen":"admin");
-function renderManagement(role){document.body.innerHTML=`<div class="admin-page"><header class="admin-header"><div><h1>Celebration Cake Zone</h1><small>${role==="admin"?"Owner / Admin Dashboard":"Kitchen Order Panel"}</small></div><a href="index.html" style="color:white;font-size:12px">← Customer website</a></header><main class="admin-wrap" id="management-root"></main></div>`;const root=el("management-root");const key=role==="admin"?"ccz_admin_ok":"ccz_staff_ok";if(sessionStorage.getItem(key)!=="yes"){root.innerHTML=`<div class="login-box"><span class="eyebrow">SECURE ACCESS · DEMO</span><h2>${role==="admin"?"Admin login":"Kitchen staff login"}</h2><p>Demo access only. Change authentication before deploying a public production website.</p><form id="login-form"><div class="field"><label>Demo password</label><input name="password" type="password" required placeholder="Enter demo password"></div><button class="button button-primary full">Login</button></form><p class="muted">Admin demo password: <b>admin123</b><br>Kitchen demo password: <b>staff123</b></p></div>`;el("login-form").onsubmit=e=>{e.preventDefault();const pass=new FormData(e.target).get("password");if((role==="admin"&&pass==="admin123")||(role==="kitchen"&&pass==="staff123")){sessionStorage.setItem(key,"yes");renderManagement(role)}else toast("Incorrect demo password")};return}
-function draw(){const orders=get("ccz_orders",[]);if(role==="admin"){root.innerHTML=`<div class="admin-nav"><button class="active">Overview & orders</button><button onclick="alert('Product catalogue is currently managed in app.js for this starter version.')">Products</button><button onclick="alert('Set your real delivery slabs and shop address before enabling automatic delivery quotes.')">Delivery settings</button><button onclick="sessionStorage.clear();location.reload()">Logout</button></div><div class="stat-grid"><div class="stat-card"><small>Total orders</small><b>${orders.length}</b></div><div class="stat-card"><small>New / pending</small><b>${orders.filter(o=>["Order Placed","Order Confirmed"].includes(o.status)).length}</b></div><div class="stat-card"><small>Preparing</small><b>${orders.filter(o=>o.status==="Preparing").length}</b></div><div class="stat-card"><small>Delivered</small><b>${orders.filter(o=>o.status==="Delivered").length}</b></div></div><section class="panel"><h2>Incoming orders</h2>${orderTable(orders,true)}</section>`}else{const assigned=orders.filter(o=>!["Delivered","Cancelled"].includes(o.status));root.innerHTML=`<div class="admin-nav"><button class="active">Kitchen queue</button><button onclick="sessionStorage.clear();location.reload()">Logout</button></div><section class="panel"><h2>Orders to prepare</h2>${orderTable(assigned,false)}</section>`}}
-function orderTable(orders,admin){if(!orders.length)return '<div class="empty">No orders yet. New customer orders will appear here.</div>';return `<table class="order-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Required</th><th>Status</th><th>Update</th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>${esc(o.id)}</b><br><small>${new Date(o.created).toLocaleString("en-IN")}</small><br><small>${money(o.total)} · ${esc(o.paymentStatus)}</small></td><td>${esc(o.customer.name)}<br>${esc(o.customer.phone)}<br><small>${esc(o.customer.fulfilment)}</small><br><small>${esc(o.customer.address||"Pickup / address pending")}</small></td><td>${o.items.map(i=>`<b>${esc(i.name)}</b> ×${i.qty}<br><small>${esc(i.weight)} · ${esc(i.flavor)} · ${esc(i.type||"")}</small>${i.design?`<br><small>${esc(i.design)}</small>`:""}${i.message?`<br><small>Message: ${esc(i.message)}</small>`:""}`).join("<hr>")}</td><td>${esc(o.customer.date)}<br>${esc(o.customer.time)}</td><td><span class="status-pill">${esc(o.status)}</span></td><td><select class="admin-select" onchange="updateStatus('${o.id}',this.value)">${STATUSES.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`}
-draw();window.updateStatus=(id,status)=>{const orders=get("ccz_orders",[]),o=orders.find(x=>x.id===id);if(!o)return;o.status=status;o.history.push({status,at:new Date().toISOString()});set("ccz_orders",orders);draw();toast("Order status updated")};}
+/* ==========================================
+   CELEBRATION CAKE ZONE
+   Main Website JavaScript
+========================================== */
+
+const PRODUCTS = [
+  // CAKES
+  {
+    id: "black-forest",
+    name: "Black Forest",
+    category: "cakes",
+    description: "Chocolate sponge, cream and cherries",
+    price: 499,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80",
+    label: "Bestseller"
+  },
+  {
+    id: "chocolate-truffle",
+    name: "Chocolate Truffle",
+    category: "chocolate",
+    description: "Rich chocolate layers and ganache",
+    price: 599,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80",
+    label: "Popular"
+  },
+  {
+    id: "pineapple",
+    name: "Pineapple Cake",
+    category: "classic",
+    description: "Soft sponge with pineapple cream",
+    price: 449,
+    image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=80"
+  },
+  {
+    id: "red-velvet",
+    name: "Red Velvet",
+    category: "premium",
+    description: "Classic red velvet with smooth cream",
+    price: 699,
+    image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700&q=80",
+    label: "Premium"
+  },
+  {
+    id: "white-forest",
+    name: "White Forest",
+    category: "classic",
+    description: "White chocolate, cream and cherries",
+    price: 549,
+    image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=80"
+  },
+  {
+    id: "butterscotch",
+    name: "Butterscotch",
+    category: "classic",
+    description: "Crunchy praline with creamy layers",
+    price: 499,
+    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=700&q=80"
+  },
+  {
+    id: "photo-cake",
+    name: "Photo Cake",
+    category: "premium",
+    description: "A personalised cake for your memories",
+    price: 799,
+    image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=700&q=80",
+    label: "Personalised"
+  },
+  {
+    id: "theme-cake",
+    name: "Theme Cake",
+    category: "premium",
+    description: "Custom themed celebration cake",
+    price: 999,
+    image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=700&q=80"
+  },
+
+  // PASTRIES
+  {
+    id: "chocolate-pastry",
+    name: "Chocolate Pastry",
+    category: "pastries",
+    description: "Rich chocolate pastry",
+    price: 80,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80"
+  },
+  {
+    id: "pineapple-pastry",
+    name: "Pineapple Pastry",
+    category: "pastries",
+    description: "Soft pineapple cream pastry",
+    price: 70,
+    image: "https://images.unsplash.com/photo-1562440499-64c9a111f713?w=700&q=80"
+  },
+  {
+    id: "red-velvet-pastry",
+    name: "Red Velvet Pastry",
+    category: "pastries",
+    description: "Smooth red velvet layers",
+    price: 100,
+    image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700&q=80"
+  },
+
+  // CUPCAKES
+  {
+    id: "chocolate-cupcake",
+    name: "Chocolate Cupcake",
+    category: "cupcakes",
+    description: "Chocolate cupcake with creamy topping",
+    price: 65,
+    image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700&q=80"
+  },
+  {
+    id: "vanilla-cupcake",
+    name: "Vanilla Cupcake",
+    category: "cupcakes",
+    description: "Soft vanilla cupcake",
+    price: 55,
+    image: "https://images.unsplash.com/photo-1519869325930-281384150729?w=700&q=80"
+  },
+
+  // DESSERTS
+  {
+    id: "chocolate-dessert",
+    name: "Chocolate Dessert",
+    category: "desserts",
+    description: "A delicious chocolate treat",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80"
+  },
+  {
+    id: "dessert-cup",
+    name: "Dessert Cup",
+    category: "desserts",
+    description: "Creamy layered dessert",
+    price: 100,
+    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80"
+  },
+
+  // SWEETS
+  {
+    id: "motichoor-ladoo",
+    name: "Motichoor Ladoo",
+    category: "sweets",
+    description: "Traditional Indian sweet",
+    price: 300,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1605197161470-5d8f6f2f2f5c?w=700&q=80"
+  },
+  {
+    id: "kaju-katli",
+    name: "Kaju Katli",
+    category: "sweets",
+    description: "Rich cashew sweet",
+    price: 800,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=700&q=80",
+    label: "Popular"
+  },
+  {
+    id: "gulab-jamun",
+    name: "Gulab Jamun",
+    category: "sweets",
+    description: "Traditional syrup-soaked sweet",
+    price: 300,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1666190092159-6f7e8f7f8c3e?w=700&q=80"
+  },
+  {
+    id: "milk-peda",
+    name: "Milk Peda",
+    category: "sweets",
+    description: "Traditional milk-based sweet",
+    price: 400,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1605197161470-5d8f6f2f2f5c?w=700&q=80"
+  },
+  {
+    id: "barfi",
+    name: "Barfi",
+    category: "sweets",
+    description: "Classic Indian mithai",
+    price: 400,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=700&q=80"
+  },
+  {
+    id: "rasgulla",
+    name: "Rasgulla",
+    category: "sweets",
+    description: "Soft and spongy Bengali sweet",
+    price: 250,
+    unit: "kg",
+    image: "https://images.unsplash.com/photo-1666190092159-6f7e8f7f8c3e?w=700&q=80"
+  }
+];
+
+/* ==========================================
+   STORAGE
+========================================== */
+
+const CART_KEY = "ccz_cart";
+const ORDERS_KEY = "ccz_orders";
+
+let cart = loadData(CART_KEY, []);
+let orders = loadData(ORDERS_KEY, []);
+let activeFilter = "all";
+
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    console.error("Storage error:", error);
+    return fallback;
+  }
+}
+
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function saveOrders() {
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+}
+
+function money(amount) {
+  return "₹" + Number(amount || 0).toLocaleString("en-IN");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+/* ==========================================
+   TOAST MESSAGE
+========================================== */
+
+function toast(message) {
+  const element = document.getElementById("toast");
+  if (!element) return;
+
+  element.textContent = message;
+  element.classList.add("show");
+
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => {
+    element.classList.remove("show");
+  }, 2600);
+}
+
+/* ==========================================
+   PRODUCT DISPLAY
+========================================== */
+
+function renderProducts() {
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+
+  const filtered = PRODUCTS.filter(product => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "cakes") {
+      return ["cakes", "chocolate", "classic", "premium"].includes(product.category);
+    }
+    return product.category === activeFilter;
+  });
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      ${product.label ? `<span class="product-badge">${escapeHTML(product.label)}</span>` : ""}
+      <img
+        src="${escapeHTML(product.image)}"
+        alt="${escapeHTML(product.name)}"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x400/f1e5d5/493126?text=Celebration+Cake+Zone'">
+
+      <div class="product-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(product.description)}</p>
+        <div class="product-price">
+          ${money(product.price)}${product.unit ? " / " + escapeHTML(product.unit) : ""}
+        </div>
+        <button
+          class="btn btn-primary"
+          type="button"
+          onclick="addToCart('${product.id}')">
+          Add to Cart
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* ==========================================
+   CATEGORY FILTERS
+========================================== */
+
+function setupFilters() {
+  const filters = document.getElementById("filters");
+  if (!filters) return;
+
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+
+    activeFilter = button.dataset.filter;
+
+    filters.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderProducts();
+  });
+}
+
+/* ==========================================
+   CART
+========================================== */
+
+function addToCart(productId) {
+  const product = PRODUCTS.find(item => item.id === productId);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      unit: product.unit || "",
+      qty: 1,
+      custom: false
+    });
+  }
+
+  saveCart();
+  updateCart();
+  toast(product.name + " added to cart");
+}
+
+function updateCart() {
+  const countElement = document.getElementById("cart-count");
+  const totalElement = document.getElementById("cart-total");
+  const itemsElement = document.getElementById("cart-items");
+
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => {
+    return sum + (item.custom ? 0 : item.price * item.qty);
+  }, 0);
+
+  if (countElement) countElement.textContent = count;
+  if (totalElement) totalElement.textContent = money(total);
+
+  if (!itemsElement) return;
+
+  if (!cart.length) {
+    itemsElement.innerHTML = `
+      <div class="empty-cart">
+        <h3>Your cart is empty</h3>
+        <p>Add something delicious to get started.</p>
+      </div>`;
+    return;
+  }
+
+  itemsElement.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img src="${escapeHTML(item.image || "")}" alt="${escapeHTML(item.name)}">
+      <div class="cart-item-info">
+        <h3>${escapeHTML(item.name)}</h3>
+        <p>${item.custom ? "Price to be confirmed" : money(item.price)}</p>
+        <div class="cart-quantity">
+          <button type="button" onclick="changeQty('${item.id}', -1)">−</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQty('${item.id}', 1)">+</button>
+        </div>
+        <button class="remove-item" type="button" onclick="removeItem('${item.id}')">
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(product => product.id === id);
+  if (!item) return;
+
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  }
+
+  saveCart();
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  updateCart();
+  toast("Item removed");
+}
+
+function openCart() {
+  document.getElementById("cart-drawer")?.classList.add("open");
+  document.getElementById("cart-overlay")?.classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cart-drawer")?.classList.remove("open");
+  document.getElementById("cart-overlay")?.classList.remove("open");
+}
+
+/* ==========================================
+   MODAL
+========================================== */
+
+function openModal(content) {
+  const modal = document.getElementById("modal-backdrop");
+  const body = document.getElementById("modal-content");
+
+  if (!modal || !body) return;
+
+  body.innerHTML = content;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("modal-backdrop")?.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+/* ==========================================
+   CUSTOM CAKE REQUEST
+========================================== */
+
+function openCustom() {
+  openModal(`
+    <h2>Design Your Dream Cake</h2>
+    <p>Tell us what you have in mind. Final pricing will be confirmed by our team.</p>
+
+    <form id="custom-form">
+      <label>Your Name</label>
+      <input name="name" type="text" placeholder="Enter your name" required>
+
+      <label>Phone Number</label>
+      <input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+
+      <label>Cake Occasion</label>
+      <select name="occasion" required>
+        <option value="">Select occasion</option>
+        <option>Birthday</option>
+        <option>Anniversary</option>
+        <option>Wedding</option>
+        <option>Engagement</option>
+        <option>Other</option>
+      </select>
+
+      <label>Flavour Preference</label>
+      <input name="flavour" type="text" placeholder="Chocolate, vanilla, etc.">
+
+      <label>Design / Theme Details</label>
+      <textarea name="design" rows="3" placeholder="Describe your cake design..." required></textarea>
+
+      <label>Preferred Date</label>
+      <input name="date" type="date" required>
+
+      <label>Approximate Budget (₹)</label>
+      <input name="budget" type="number" min="0" placeholder="Your approximate budget">
+
+      <button class="btn btn-primary" type="submit">Submit Custom Request</button>
+    </form>
+  `);
+
+  const form = document.getElementById("custom-form");
+  const dateInput = form.querySelector('[name="date"]');
+  dateInput.min = new Date().toISOString().split("T")[0];
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    const request = {
+      id: "CUSTOM-" + Date.now(),
+      name: "Custom Cake Request",
+      price: 0,
+      qty: 1,
+      image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=700&q=80",
+      custom: true,
+      details: data
+    };
+
+    cart.push(request);
+    saveCart();
+    updateCart();
+    closeModal();
+    toast("Custom cake request added. Price will be confirmed.");
+    openCart();
+  });
+}
+
+/* ==========================================
+   CHECKOUT
+========================================== */
+
+function checkout() {
+  if (!cart.length) {
+    toast("Your cart is empty");
+    return;
+  }
+
+  closeCart();
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + (item.custom ? 0 : item.price * item.qty);
+  }, 0);
+
+  openModal(`
+    <h2>Complete Your Order</h2>
+    <p>Share your details so we can process your order request.</p>
+
+    <div class="checkout-summary">
+      <strong>Product total: ${money(subtotal)}</strong>
+      <p>Custom cake prices and delivery charges, if applicable, will be confirmed separately.</p>
+    </div>
+
+    <form id="checkout-form">
+      <label>Full Name</label>
+      <input name="name" type="text" placeholder="Your name" required>
+
+      <label>Mobile Number</label>
+      <input name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+
+      <label>Email (optional)</label>
+      <input name="email" type="email" placeholder="Email address">
+
+      <label>Order Type</label>
+      <select name="fulfilment" id="fulfilment" required>
+        <option value="Delivery">Home Delivery</option>
+        <option value="Pickup">Store Pickup</option>
+      </select>
+
+      <label>Preferred Date</label>
+      <input name="date" type="date" required>
+
+      <label>Preferred Time</label>
+      <input name="time" type="time" required>
+
+      <div id="delivery-address-field">
+        <label>Delivery Address</label>
+        <textarea name="address" rows="3" placeholder="House number, area, landmark, Raipur"></textarea>
+      </div>
+
+      <label>Additional Instructions (optional)</label>
+      <textarea name="notes" rows="2" placeholder="Any special instructions?"></textarea>
+
+      <button class="btn btn-primary" type="submit">Place Order Request</button>
+    </form>
+  `);
+
+  const form = document.getElementById("checkout-form");
+  const fulfilment = document.getElementById("fulfilment");
+  const addressField = document.getElementById("delivery-address-field");
+  const addressInput = form.querySelector('[name="address"]');
+  const dateInput = form.querySelector('[name="date"]');
+
+  dateInput.min = new Date().toISOString().split("T")[0];
+  addressInput.required = true;
+
+  fulfilment.addEventListener("change", () => {
+    const delivery = fulfilment.value === "Delivery";
+    addressField.style.display = delivery ? "block" : "none";
+    addressInput.required = delivery;
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    const orderId = "CCZ" + Date.now().toString().slice(-8);
+
+    const order = {
+      id: orderId,
+      customer: data,
+      items: [...cart],
+      total: subtotal,
+      status: "Order Received",
+      createdAt: new Date().toISOString()
+    };
+
+    orders.push(order);
+    saveOrders();
+
+    cart = [];
+    saveCart();
+    updateCart();
+    closeModal();
+
+    openModal(`
+      <div class="order-success">
+        <h2>Thank You!</h2>
+        <p>Your order request has been recorded in this browser.</p>
+        <h3>Your Order ID</h3>
+        <p class="order-id">${escapeHTML(orderId)}</p>
+        <p>Please save this ID to track your demo order.</p>
+        <button class="btn btn-primary" id="success-close" type="button">Continue Shopping</button>
+      </div>
+    `);
+
+    document.getElementById("success-close").addEventListener("click", closeModal);
+  });
+}
+
+/* ==========================================
+   ORDER TRACKING
+========================================== */
+
+function trackOrder(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("track-id");
+  const result = document.getElementById("track-result");
+
+  if (!input || !result) return;
+
+  const orderId = input.value.trim().toUpperCase();
+  const order = orders.find(item => item.id.toUpperCase() === orderId);
+
+  if (!order) {
+    result.innerHTML = "<p>Order not found. Please check your order ID in this browser.</p>";
+    return;
+  }
+
+  result.innerHTML = `
+    <div class="tracking-card">
+      <h3>Order ${escapeHTML(order.id)}</h3>
+      <p><strong>Customer:</strong> ${escapeHTML(order.customer.name)}</p>
+      <p><strong>Status:</strong> ${escapeHTML(order.status)}</p>
+      <p><strong>Total:</strong> ${money(order.total)}</p>
+      <p><strong>Order Date:</strong> ${new Date(order.createdAt).toLocaleString("en-IN")}</p>
+    </div>
+  `;
+}
+
+/* ==========================================
+   ADMIN AND KITCHEN DEMO DASHBOARD
+========================================== */
+
+const ORDER_STATUSES = [
+  "Order Received",
+  "Confirmed",
+  "Preparing",
+  "Ready",
+  "Out for Delivery",
+  "Completed",
+  "Cancelled"
+];
+
+function renderManagement(type) {
+  const isAdmin = type === "admin";
+  const title = isAdmin ? "Admin Dashboard" : "Kitchen Staff Dashboard";
+  const password = isAdmin ? "admin123" : "staff123";
+  const sessionKey = isAdmin ? "ccz_admin_login" : "ccz_staff_login";
+
+  document.body.innerHTML = `
+    <main class="admin-page">
+      <div class="admin-container">
+        <div class="admin-card">
+          <h1>${title}</h1>
+          <p>Celebration Cake Zone – Demo Management Panel</p>
+          <button type="button" onclick="location.href=location.pathname">Back to Website</button>
+        </div>
+
+        <div id="management-login" class="login-card">
+          <h2>Login</h2>
+          <form id="management-login-form">
+            <label>Demo Password</label>
+            <input id="management-password" type="password" placeholder="Enter demo password" required>
+            <button type="submit">Login</button>
+            <p id="management-error"></p>
+          </form>
+          <p>Demo access only. This password system is not secure for real business use.</p>
+        </div>
+
+        <div id="management-dashboard" class="management-card" style="display:none">
+          <h2>Order Management</h2>
+          <button type="button" id="management-logout">Logout</button>
+          <div id="management-orders"></div>
+        </div>
+      </div>
+    </main>
+  `;
+
+  const loginForm = document.getElementById("management-login-form");
+  const loginPanel = document.getElementById("management-login");
+  const dashboard = document.getElementById("management-dashboard");
+
+  function showDashboard() {
+    loginPanel.style.display = "none";
+    dashboard.style.display = "block";
+    renderManagementOrders(type);
+  }
+
+  if (sessionStorage.getItem(sessionKey) === "true") {
+    showDashboard();
+  }
+
+  loginForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const entered = document.getElementById("management-password").value;
+    if (entered === password) {
+      sessionStorage.setItem(sessionKey, "true");
+      showDashboard();
+    } else {
+      document.getElementById("management-error").textContent = "Incorrect password.";
+    }
+  });
+
+  document.getElementById("management-logout").addEventListener("click", () => {
+    sessionStorage.removeItem(sessionKey);
+    location.reload();
+  });
+}
+
+function renderManagementOrders(type) {
+  const container = document.getElementById("management-orders");
+  if (!container) return;
+
+  if (!orders.length) {
+    container.innerHTML = "<p>No orders have been placed in this browser yet.</p>";
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${orders.map(order => `
+            <tr>
+              <td>${escapeHTML(order.id)}</td>
+              <td>${escapeHTML(order.customer.name)}</td>
+              <td>${escapeHTML(order.customer.phone)}</td>
+              <td>${order.items.map(item => `${escapeHTML(item.name)} × ${item.qty}`).join("<br>")}</td>
+              <td>${money(order.total)}</td>
+              <td>${escapeHTML(order.status)}</td>
+              <td>
+                <select onchange="updateOrderStatus('${order.id}', this.value)">
+                  ${ORDER_STATUSES.map(status => `
+                    <option value="${escapeHTML(status)}" ${order.status === status ? "selected" : ""}>
+                      ${escapeHTML(status)}
+                    </option>
+                  `).join("")}
+                </select>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateOrderStatus(orderId, status) {
+  const order = orders.find(item => item.id === orderId);
+  if (!order || !ORDER_STATUSES.includes(status)) return;
+
+  order.status = status;
+  saveOrders();
+  renderManagementOrders(location.hash === "#kitchen" ? "kitchen" : "admin");
+  toast("Order status updated");
+}
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+function setupMobileMenu() {
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+    });
+  });
+}
+
+/* ==========================================
+   INITIALISE WEBSITE
+========================================== */
+
+function initialiseWebsite() {
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  renderProducts();
+  updateCart();
+  setupFilters();
+  setupMobileMenu();
+
+  document.getElementById("cart-open")?.addEventListener("click", openCart);
+  document.getElementById("cart-close")?.addEventListener("click", closeCart);
+  document.getElementById("cart-overlay")?.addEventListener("click", closeCart);
+  document.getElementById("checkout-open")?.addEventListener("click", checkout);
+  document.getElementById("custom-start")?.addEventListener("click", openCustom);
+  document.getElementById("track-form")?.addEventListener("submit", trackOrder);
+  document.getElementById("modal-close")?.addEventListener("click", closeModal);
+
+  document.getElementById("modal-backdrop")?.addEventListener("click", event => {
+    if (event.target.id === "modal-backdrop") closeModal();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeModal();
+      closeCart();
+    }
+  });
+
+  if (location.hash === "#admin") {
+    renderManagement("admin");
+  } else if (location.hash === "#kitchen") {
+    renderManagement("kitchen");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initialiseWebsite);
