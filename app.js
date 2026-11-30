@@ -10,13 +10,35 @@
    1. PRODUCT CATALOGUE — 60 PRODUCTS
 ========================================== */
 
+
 function photo(search, lock) {
-  const cakeImages = {
-    "black forest cake": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=75",
+  const imageMap = {
+    "black forest cake": "images/cakes/black-forest.jpg",
+    "chocolate truffle cake": "images/cakes/chocolate-truffle.jpg",
+    "pineapple cake": "images/cakes/pineapple.jpg",
+    "red velvet cake": "images/cakes/red-velvet.jpg",
+    "white forest cake": "images/cakes/white-forest.jpg",
+    "butterscotch cake": "images/cakes/butterscotch.jpg",
+    "chocolate cake": "images/cakes/chocolate-cake.jpg",
+    "photo cake": "images/cakes/photo-cake.jpg",
+    "theme cake": "images/cakes/theme-cake.jpg",
+    "vanilla cake": "images/cakes/vanilla-cake.jpg",
+    "strawberry cake": "images/cakes/strawberry-cake.jpg",
+    "mango cake": "images/cakes/mango-cake.jpg",
+    "oreo cake": "images/cakes/oreo-cake.jpg",
+    "kitkat cake": "images/cakes/kitkat-cake.jpg",
+    "ferrero cake": "images/cakes/ferrero-cake.jpg",
+    "blueberry cake": "images/cakes/blueberry-cake.jpg",
+    "coffee cake": "images/cakes/coffee-cake.jpg",
+    "fruit cake": "images/cakes/fruit-cake.jpg",
+    "anniversary cake": "images/cakes/anniversary-cake.jpg",
+    "wedding cake": "images/cakes/wedding-cake.jpg"
   };
 
-  return cakeImages[search] || `https://loremflickr.com/700/600/${encodeURIComponent(search)}?lock=${lock}`;
+  return imageMap[search.toLowerCase()] ||
+    "https://placehold.co/700x600/fff3e3/70483c?text=Celebration+Cake+Zone";
 }
+
 
 const PRODUCTS = [
 
