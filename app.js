@@ -12,6 +12,17 @@
 
 
 
+/* ==========================================
+   CELEBRATION CAKE ZONE
+   Complete Website JavaScript
+========================================== */
+
+"use strict";
+
+/* ==========================================
+   1. PRODUCT IMAGE PATHS
+========================================== */
+
 function photo(search, lock) {
   const imageMap = {
     "black forest cake": "images/cakes/black-forest.jpg",
@@ -39,10 +50,7 @@ function photo(search, lock) {
   return imageMap[String(search).toLowerCase().trim()] ||
     "https://placehold.co/700x600/fff3e3/70483c?text=Celebration+Cake+Zone";
 }
-
-  return imageMap[search.toLowerCase()] ||
-    "https://placehold.co/700x600/fff3e3/70483c?text=Celebration+Cake+Zone";
-}
+ 
 
 
 const PRODUCTS = [
