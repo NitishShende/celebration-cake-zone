@@ -11,29 +11,34 @@
 ========================================== */
 
 
+
 function photo(search, lock) {
   const imageMap = {
     "black forest cake": "images/cakes/black-forest.jpg",
     "chocolate truffle cake": "images/cakes/chocolate-truffle.jpg",
-    "pineapple cake": "images/cakes/pineapple.jpg",
+    "pineapple cream cake": "images/cakes/pineapple.jpg",
     "red velvet cake": "images/cakes/red-velvet.jpg",
     "white forest cake": "images/cakes/white-forest.jpg",
     "butterscotch cake": "images/cakes/butterscotch.jpg",
-    "chocolate cake": "images/cakes/chocolate-cake.jpg",
-    "photo cake": "images/cakes/photo-cake.jpg",
-    "theme cake": "images/cakes/theme-cake.jpg",
-    "vanilla cake": "images/cakes/vanilla-cake.jpg",
-    "strawberry cake": "images/cakes/strawberry-cake.jpg",
-    "mango cake": "images/cakes/mango-cake.jpg",
-    "oreo cake": "images/cakes/oreo-cake.jpg",
+    "chocolate birthday cake": "images/cakes/chocolate-cake.jpg",
+    "photo print cake": "images/cakes/photo-cake.jpg",
+    "designer theme cake": "images/cakes/theme-cake.jpg",
+    "vanilla cream cake": "images/cakes/vanilla-cake.jpg",
+    "strawberry cream cake": "images/cakes/strawberry-cake.jpg",
+    "mango cake dessert": "images/cakes/mango-cake.jpg",
+    "oreo chocolate cake": "images/cakes/oreo-cake.jpg",
     "kitkat cake": "images/cakes/kitkat-cake.jpg",
-    "ferrero cake": "images/cakes/ferrero-cake.jpg",
+    "ferrero rocher cake": "images/cakes/ferrero-cake.jpg",
     "blueberry cake": "images/cakes/blueberry-cake.jpg",
-    "coffee cake": "images/cakes/coffee-cake.jpg",
-    "fruit cake": "images/cakes/fruit-cake.jpg",
+    "coffee cream cake": "images/cakes/coffee-cake.jpg",
+    "fresh fruit cake": "images/cakes/fruit-cake.jpg",
     "anniversary cake": "images/cakes/anniversary-cake.jpg",
     "wedding cake": "images/cakes/wedding-cake.jpg"
   };
+
+  return imageMap[String(search).toLowerCase().trim()] ||
+    "https://placehold.co/700x600/fff3e3/70483c?text=Celebration+Cake+Zone";
+}
 
   return imageMap[search.toLowerCase()] ||
     "https://placehold.co/700x600/fff3e3/70483c?text=Celebration+Cake+Zone";
